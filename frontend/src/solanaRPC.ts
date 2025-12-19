@@ -480,7 +480,7 @@ export default class SolanaRpc {
       const privateKeyArray = Uint8Array.from(Buffer.from(privateKey, "hex"));
 
       if (privateKeyArray.length !== 64) {
-        console.log("privatekey", privateKey);
+        // Security Fix: Removed private key logging.
         throw new Error("Invalid private key length");
       }
       const senderKeypair = Keypair.fromSecretKey(privateKeyArray);
